@@ -75,40 +75,46 @@ class SyncService {
 
   /// Pulls all user data from Supabase and updates local DB
   Future<void> pullRemoteData(String userId) async {
+    print('Starting pullRemoteData for user: $userId');
     try {
       // Pull Groups
       final remoteGroups = await _client.from('category_groups').select().eq('user_id', userId);
+      print('Fetched ${remoteGroups.length} groups from Supabase');
       for (final json in remoteGroups) {
         await _db.categoryDao.upsertGroupFromSync(CategoryGroup.fromJson(json));
       }
 
-      // Pull Categories (need join or just fetch all for now)
-      // Actually, we can fetch categories where group_id belongs to user
-      // or just fetch all for now if the table has RLS
+      // Pull Categories
       final remoteCategories = await _client.from('categories').select(); 
+      print('Fetched ${remoteCategories.length} categories from Supabase');
       for (final json in remoteCategories) {
         await _db.categoryDao.upsertCategoryFromSync(Category.fromJson(json));
       }
 
       // Pull Transactions
       final remoteTransactions = await _client.from('transactions').select().eq('user_id', userId);
+      print('Fetched ${remoteTransactions.length} transactions from Supabase');
       for (final json in remoteTransactions) {
         await _db.transactionDao.upsertFromSync(Transaction.fromJson(json));
       }
 
       // Pull Budgets
       final remoteBudgets = await _client.from('budgets').select().eq('user_id', userId);
+      print('Fetched ${remoteBudgets.length} budgets from Supabase');
       for (final json in remoteBudgets) {
         await _db.budgetDao.upsertFromSync(Budget.fromJson(json));
       }
 
       // Pull Streaks
       final remoteStreaks = await _client.from('streaks').select().eq('user_id', userId);
+      print('Fetched ${remoteStreaks.length} streaks from Supabase');
       if (remoteStreaks.isNotEmpty) {
         await _db.streakDao.upsertFromSync(Streak.fromJson(remoteStreaks.first));
       }
+      print('pullRemoteData completed successfully');
     } catch (e) {
       print('Error pulling remote data: $e');
+      rethrow;
     }
   }
 }

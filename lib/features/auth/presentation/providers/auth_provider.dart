@@ -44,8 +44,8 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (response.user != null) {
         await _ensureLocalUser(response.user!);
-        // Pull data from Supabase on login
-        await ref.read(syncServiceProvider).pullRemoteData(response.user!.id);
+        // Sync all data on login (push local unsynced, then pull remote)
+        await ref.read(syncServiceProvider).syncAll(response.user!.id);
       }
 
       state = state.copyWith(isLoading: false, user: response.user);

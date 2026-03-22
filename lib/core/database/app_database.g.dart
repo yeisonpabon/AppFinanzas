@@ -205,9 +205,9 @@ class User extends DataClass implements Insertable<User> {
     return User(
       id: serializer.fromJson<String>(json['id']),
       email: serializer.fromJson<String>(json['email']),
-      displayName: serializer.fromJson<String?>(json['displayName']),
-      memberSince: serializer.fromJson<DateTime?>(json['memberSince']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      displayName: serializer.fromJson<String?>(json['display_name']),
+      memberSince: serializer.fromJson<DateTime?>(json['member_since']),
+      createdAt: serializer.fromJson<DateTime>(json['created_at']),
     );
   }
   @override
@@ -216,9 +216,9 @@ class User extends DataClass implements Insertable<User> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'email': serializer.toJson<String>(email),
-      'displayName': serializer.toJson<String?>(displayName),
-      'memberSince': serializer.toJson<DateTime?>(memberSince),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'display_name': serializer.toJson<String?>(displayName),
+      'member_since': serializer.toJson<DateTime?>(memberSince),
+      'created_at': serializer.toJson<DateTime>(createdAt),
     };
   }
 
@@ -621,12 +621,12 @@ class CategoryGroup extends DataClass implements Insertable<CategoryGroup> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CategoryGroup(
       id: serializer.fromJson<String>(json['id']),
-      userId: serializer.fromJson<String>(json['userId']),
+      userId: serializer.fromJson<String>(json['user_id']),
       name: serializer.fromJson<String>(json['name']),
       type: serializer.fromJson<String>(json['type']),
-      iconName: serializer.fromJson<String>(json['iconName']),
-      colorHex: serializer.fromJson<String>(json['colorHex']),
-      isSynced: serializer.fromJson<bool>(json['isSynced']),
+      iconName: serializer.fromJson<String>(json['icon_name']),
+      colorHex: serializer.fromJson<String>(json['color_hex']),
+      isSynced: serializer.fromJson<bool>(json['is_synced']),
     );
   }
   @override
@@ -634,12 +634,12 @@ class CategoryGroup extends DataClass implements Insertable<CategoryGroup> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'userId': serializer.toJson<String>(userId),
+      'user_id': serializer.toJson<String>(userId),
       'name': serializer.toJson<String>(name),
       'type': serializer.toJson<String>(type),
-      'iconName': serializer.toJson<String>(iconName),
-      'colorHex': serializer.toJson<String>(colorHex),
-      'isSynced': serializer.toJson<bool>(isSynced),
+      'icon_name': serializer.toJson<String>(iconName),
+      'color_hex': serializer.toJson<String>(colorHex),
+      'is_synced': serializer.toJson<bool>(isSynced),
     };
   }
 
@@ -1018,10 +1018,10 @@ class Category extends DataClass implements Insertable<Category> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Category(
       id: serializer.fromJson<String>(json['id']),
-      groupId: serializer.fromJson<String>(json['groupId']),
+      groupId: serializer.fromJson<String>(json['group_id']),
       name: serializer.fromJson<String>(json['name']),
-      iconName: serializer.fromJson<String?>(json['iconName']),
-      isSynced: serializer.fromJson<bool>(json['isSynced']),
+      iconName: serializer.fromJson<String?>(json['icon_name']),
+      isSynced: serializer.fromJson<bool>(json['is_synced']),
     );
   }
   @override
@@ -1029,10 +1029,10 @@ class Category extends DataClass implements Insertable<Category> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'groupId': serializer.toJson<String>(groupId),
+      'group_id': serializer.toJson<String>(groupId),
       'name': serializer.toJson<String>(name),
-      'iconName': serializer.toJson<String?>(iconName),
-      'isSynced': serializer.toJson<bool>(isSynced),
+      'icon_name': serializer.toJson<String?>(iconName),
+      'is_synced': serializer.toJson<bool>(isSynced),
     };
   }
 
@@ -1491,14 +1491,14 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Transaction(
       id: serializer.fromJson<String>(json['id']),
-      userId: serializer.fromJson<String>(json['userId']),
+      userId: serializer.fromJson<String>(json['user_id']),
       title: serializer.fromJson<String>(json['title']),
       amount: serializer.fromJson<double>(json['amount']),
-      isExpense: serializer.fromJson<bool>(json['isExpense']),
-      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      isExpense: serializer.fromJson<bool>(json['is_expense']),
+      categoryId: serializer.fromJson<String?>(json['category_id']),
       note: serializer.fromJson<String?>(json['note']),
       date: serializer.fromJson<DateTime>(json['date']),
-      isSynced: serializer.fromJson<bool>(json['isSynced']),
+      isSynced: serializer.fromJson<bool>(json['is_synced']),
     );
   }
   @override
@@ -1506,14 +1506,14 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'userId': serializer.toJson<String>(userId),
+      'user_id': serializer.toJson<String>(userId),
       'title': serializer.toJson<String>(title),
       'amount': serializer.toJson<double>(amount),
-      'isExpense': serializer.toJson<bool>(isExpense),
-      'categoryId': serializer.toJson<String?>(categoryId),
+      'is_expense': serializer.toJson<bool>(isExpense),
+      'category_id': serializer.toJson<String?>(categoryId),
       'note': serializer.toJson<String?>(note),
       'date': serializer.toJson<DateTime>(date),
-      'isSynced': serializer.toJson<bool>(isSynced),
+      'is_synced': serializer.toJson<bool>(isSynced),
     };
   }
 
@@ -1997,12 +1997,12 @@ class Budget extends DataClass implements Insertable<Budget> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Budget(
       id: serializer.fromJson<String>(json['id']),
-      userId: serializer.fromJson<String>(json['userId']),
-      categoryId: serializer.fromJson<String?>(json['categoryId']),
-      limitAmount: serializer.fromJson<double>(json['limitAmount']),
+      userId: serializer.fromJson<String>(json['user_id']),
+      categoryId: serializer.fromJson<String?>(json['category_id']),
+      limitAmount: serializer.fromJson<double>(json['limit_amount']),
       month: serializer.fromJson<int>(json['month']),
       year: serializer.fromJson<int>(json['year']),
-      isSynced: serializer.fromJson<bool>(json['isSynced']),
+      isSynced: serializer.fromJson<bool>(json['is_synced']),
     );
   }
   @override
@@ -2010,12 +2010,12 @@ class Budget extends DataClass implements Insertable<Budget> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'userId': serializer.toJson<String>(userId),
-      'categoryId': serializer.toJson<String?>(categoryId),
-      'limitAmount': serializer.toJson<double>(limitAmount),
+      'user_id': serializer.toJson<String>(userId),
+      'category_id': serializer.toJson<String?>(categoryId),
+      'limit_amount': serializer.toJson<double>(limitAmount),
       'month': serializer.toJson<int>(month),
       'year': serializer.toJson<int>(year),
-      'isSynced': serializer.toJson<bool>(isSynced),
+      'is_synced': serializer.toJson<bool>(isSynced),
     };
   }
 
@@ -2415,22 +2415,22 @@ class Streak extends DataClass implements Insertable<Streak> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Streak(
-      userId: serializer.fromJson<String>(json['userId']),
-      currentStreak: serializer.fromJson<int>(json['currentStreak']),
-      longestStreak: serializer.fromJson<int>(json['longestStreak']),
-      lastRecordDate: serializer.fromJson<DateTime?>(json['lastRecordDate']),
-      isSynced: serializer.fromJson<bool>(json['isSynced']),
+      userId: serializer.fromJson<String>(json['user_id']),
+      currentStreak: serializer.fromJson<int>(json['current_streak']),
+      longestStreak: serializer.fromJson<int>(json['longest_streak']),
+      lastRecordDate: serializer.fromJson<DateTime?>(json['last_record_date']),
+      isSynced: serializer.fromJson<bool>(json['is_synced']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'userId': serializer.toJson<String>(userId),
-      'currentStreak': serializer.toJson<int>(currentStreak),
-      'longestStreak': serializer.toJson<int>(longestStreak),
-      'lastRecordDate': serializer.toJson<DateTime?>(lastRecordDate),
-      'isSynced': serializer.toJson<bool>(isSynced),
+      'user_id': serializer.toJson<String>(userId),
+      'current_streak': serializer.toJson<int>(currentStreak),
+      'longest_streak': serializer.toJson<int>(longestStreak),
+      'last_record_date': serializer.toJson<DateTime?>(lastRecordDate),
+      'is_synced': serializer.toJson<bool>(isSynced),
     };
   }
 

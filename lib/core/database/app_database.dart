@@ -13,8 +13,11 @@ part 'app_database.g.dart';
 class Users extends Table {
   TextColumn get id => text()(); // Supabase UID
   TextColumn get email => text()();
+  @JsonKey('display_name')
   TextColumn get displayName => text().nullable()();
+  @JsonKey('member_since')
   DateTimeColumn get memberSince => dateTime().nullable()();
+  @JsonKey('created_at')
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -23,13 +26,17 @@ class Users extends Table {
 
 class Transactions extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
+  @JsonKey('user_id')
   TextColumn get userId => text().references(Users, #id)();
   TextColumn get title => text()();
   RealColumn get amount => real()();
+  @JsonKey('is_expense')
   BoolColumn get isExpense => boolean().withDefault(const Constant(true))();
+  @JsonKey('category_id')
   TextColumn get categoryId => text().nullable().references(Categories, #id)();
   TextColumn get note => text().nullable()();
   DateTimeColumn get date => dateTime()();
+  @JsonKey('is_synced')
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
@@ -38,11 +45,15 @@ class Transactions extends Table {
 
 class Budgets extends Table {
   TextColumn get id => text().clientDefault(() => const Uuid().v4())();
+  @JsonKey('user_id')
   TextColumn get userId => text().references(Users, #id)();
+  @JsonKey('category_id')
   TextColumn get categoryId => text().nullable().references(Categories, #id)();
+  @JsonKey('limit_amount')
   RealColumn get limitAmount => real()();
   IntColumn get month => integer()();
   IntColumn get year => integer()();
+  @JsonKey('is_synced')
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
@@ -50,10 +61,15 @@ class Budgets extends Table {
 }
 
 class Streaks extends Table {
+  @JsonKey('user_id')
   TextColumn get userId => text().references(Users, #id)();
+  @JsonKey('current_streak')
   IntColumn get currentStreak => integer().withDefault(const Constant(0))();
+  @JsonKey('longest_streak')
   IntColumn get longestStreak => integer().withDefault(const Constant(0))();
+  @JsonKey('last_record_date')
   DateTimeColumn get lastRecordDate => dateTime().nullable()();
+  @JsonKey('is_synced')
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
@@ -62,11 +78,15 @@ class Streaks extends Table {
 
 class CategoryGroups extends Table {
   TextColumn get id => text()();
+  @JsonKey('user_id')
   TextColumn get userId => text().references(Users, #id)();
   TextColumn get name => text()();
   TextColumn get type => text()(); // 'income' or 'expense'
+  @JsonKey('icon_name')
   TextColumn get iconName => text().withDefault(const Constant('tag'))();
+  @JsonKey('color_hex')
   TextColumn get colorHex => text().withDefault(const Constant('#00FF87'))();
+  @JsonKey('is_synced')
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
@@ -75,9 +95,12 @@ class CategoryGroups extends Table {
 
 class Categories extends Table {
   TextColumn get id => text()();
+  @JsonKey('group_id')
   TextColumn get groupId => text().references(CategoryGroups, #id)();
   TextColumn get name => text()();
+  @JsonKey('icon_name')
   TextColumn get iconName => text().nullable()();
+  @JsonKey('is_synced')
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
