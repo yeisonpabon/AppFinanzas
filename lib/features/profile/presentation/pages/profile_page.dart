@@ -7,6 +7,7 @@ import '../../../home/presentation/pages/home_page.dart';
 import '../../../budgets/presentation/pages/budgets_page.dart';
 import '../../../analysis/presentation/pages/analysis_page.dart';
 import '../../../auth/presentation/pages/login_page.dart';
+import 'account_page.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../home/presentation/providers/streak_provider.dart';
 import '../../../transactions/presentation/providers/transaction_provider.dart';
@@ -93,8 +94,16 @@ class ProfilePage extends ConsumerWidget {
                         end: Alignment.bottomRight,
                       ),
                       border: Border.all(color: AppColors.primary.withAlpha(80), width: 3),
+                      image: user?.userMetadata?['avatar_url'] != null
+                        ? DecorationImage(
+                            image: NetworkImage(user!.userMetadata!['avatar_url']),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
                     ),
-                    child: const Icon(LucideIcons.user, color: AppColors.textBody, size: 56),
+                    child: user?.userMetadata?['avatar_url'] == null
+                      ? const Icon(LucideIcons.user, color: AppColors.textBody, size: 56)
+                      : null,
                   ),
                   Positioned(
                     bottom: -12,
@@ -331,7 +340,12 @@ class ProfilePage extends ConsumerWidget {
               const Divider(color: AppColors.inputBorder),
               const SizedBox(height: 8),
 
-              _buildSettingsItem(LucideIcons.user, 'Cuenta'),
+              _buildSettingsItem(LucideIcons.user, 'Cuenta', onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AccountPage()),
+                );
+              }),
               _buildSettingsItem(LucideIcons.bell, 'Notificaciones', hasNotification: true),
               _buildSettingsItem(LucideIcons.lock, 'Seguridad'),
               _buildSettingsItem(LucideIcons.banknote, 'Cambio de Divisa', trailing: 'USD (\$)'),
@@ -393,55 +407,58 @@ class ProfilePage extends ConsumerWidget {
     return text[0].toUpperCase() + text.substring(1);
   }
 
-  Widget _buildSettingsItem(IconData icon, String title, {bool hasNotification = false, String? trailing}) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceLight,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: AppColors.textBody, size: 20),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: AppColors.textBody,
-              ),
-            ),
-          ),
-          if (trailing != null)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Text(
-                trailing,
-                style: const TextStyle(fontSize: 13, color: AppColors.textSubtitle),
-              ),
-            ),
-          if (hasNotification)
+  Widget _buildSettingsItem(IconData icon, String title, {bool hasNotification = false, String? trailing, VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
             Container(
-              width: 8,
-              height: 8,
-              margin: const EdgeInsets.only(right: 12),
-              decoration: const BoxDecoration(
-                color: Color(0xFFFF5252),
-                shape: BoxShape.circle,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceLight,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: AppColors.textBody, size: 20),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textBody,
+                ),
               ),
             ),
-          const Icon(LucideIcons.chevronRight, color: AppColors.textSubtitle, size: 20),
-        ],
+            if (trailing != null)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Text(
+                  trailing,
+                  style: const TextStyle(fontSize: 13, color: AppColors.textSubtitle),
+                ),
+              ),
+            if (hasNotification)
+              Container(
+                width: 8,
+                height: 8,
+                margin: const EdgeInsets.only(right: 12),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFF5252),
+                  shape: BoxShape.circle,
+                ),
+              ),
+            const Icon(LucideIcons.chevronRight, color: AppColors.textSubtitle, size: 20),
+          ],
+        ),
       ),
     );
   }

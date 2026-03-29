@@ -98,6 +98,72 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
+  Future<void> updateProfile({String? name, String? avatarUrl}) async {
+    state = state.copyWith(isLoading: true, errorMessage: null);
+
+    try {
+      final client = ref.read(supabaseClientProvider);
+      
+      final Map<String, dynamic> data = {};
+      if (name != null) data['display_name'] = name;
+      if (avatarUrl != null) data['avatar_url'] = avatarUrl;
+
+      final response = await client.auth.updateUser(
+        sb.UserAttributes(data: data),
+      );
+
+      if (response.user != null) {
+        await _ensureLocalUser(response.user!);
+      }
+
+      state = state.copyWith(isLoading: false, user: response.user);
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage: 'Ocurrió un error al actualizar el perfil.',
+      );
+    }
+  }
+
+  Future<void> updateEmail(String newEmail) async {
+    state = state.copyWith(isLoading: true, errorMessage: null);
+
+    try {
+      final client = ref.read(supabaseClientProvider);
+      final response = await client.auth.updateUser(
+        sb.UserAttributes(email: newEmail),
+      );
+
+      if (response.user != null) {
+        await _ensureLocalUser(response.user!);
+      }
+
+      state = state.copyWith(isLoading: false, user: response.user);
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage: 'Ocurrió un error al actualizar el correo electrónico. $e',
+      );
+    }
+  }
+
+  Future<void> deleteAccount() async {
+    state = state.copyWith(isLoading: true, errorMessage: null);
+
+    try {
+      final client = ref.read(supabaseClientProvider);
+      await client.rpc('delete_user');
+      
+      // Clear session after RPC soft-deletes or completely removes user.
+      await signOut();
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage: 'No se pudo eliminar la cuenta. Verifica que la función SQL (delete_user) exista.',
+      );
+    }
+  }
+
   Future<void> signOut() async {
     await ref.read(supabaseClientProvider).auth.signOut();
     state = AuthState();
