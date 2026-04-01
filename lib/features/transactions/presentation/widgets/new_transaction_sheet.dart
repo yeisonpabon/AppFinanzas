@@ -12,6 +12,7 @@ import 'package:app_finanzas/features/transactions/presentation/widgets/new_cate
 import 'package:app_finanzas/core/database/app_database.dart';
 import 'package:drift/drift.dart' as drift;
 
+import 'package:app_finanzas/core/services/sync_service.dart';
 import 'package:app_finanzas/features/transactions/domain/models/transaction_with_category.dart';
 
 class NewTransactionSheet extends ConsumerStatefulWidget {
@@ -98,6 +99,9 @@ class _NewTransactionSheetState extends ConsumerState<NewTransactionSheet> {
           );
         }
       }
+      
+      // Trigger background sync if we seeded
+      ref.read(syncServiceProvider).pushLocalChanges(userId);
     }
   }
 
@@ -174,6 +178,9 @@ class _NewTransactionSheetState extends ConsumerState<NewTransactionSheet> {
             )
             .timeout(const Duration(seconds: 4));
       }
+
+      // Trigger background sync
+      ref.read(syncServiceProvider).pushLocalChanges(authState.user!.id);
 
       if (mounted) {
         setState(() {

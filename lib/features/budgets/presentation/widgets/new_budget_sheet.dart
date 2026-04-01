@@ -10,6 +10,7 @@ import '../../../transactions/presentation/providers/category_provider.dart';
 import '../../../../core/constants/category_icon_bank.dart';
 import 'package:app_finanzas/core/providers/database_provider.dart';
 import '../../../../features/transactions/presentation/widgets/new_category_sheet.dart';
+import 'package:app_finanzas/core/services/sync_service.dart';
 import 'package:drift/drift.dart' as drift;
 
 class NewBudgetSheet extends ConsumerStatefulWidget {
@@ -67,6 +68,9 @@ class _NewBudgetSheetState extends ConsumerState<NewBudgetSheet> {
           );
         }
       }
+      
+      // Trigger background sync if we seeded
+      ref.read(syncServiceProvider).pushLocalChanges(userId);
     }
   }
 
@@ -119,6 +123,9 @@ class _NewBudgetSheetState extends ConsumerState<NewBudgetSheet> {
           year: now.year,
         ),
       ).timeout(const Duration(seconds: 4));
+
+      // Trigger background sync
+      ref.read(syncServiceProvider).pushLocalChanges(authState.user!.id);
 
       if (mounted) {
         setState(() {

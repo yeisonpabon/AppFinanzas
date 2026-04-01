@@ -13,6 +13,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../transactions/presentation/providers/transaction_provider.dart';
 import '../../../auth/presentation/pages/login_page.dart';
+import '../../../../core/services/sync_service.dart';
 
 class AccountPage extends ConsumerStatefulWidget {
   const AccountPage({super.key});
@@ -22,6 +23,41 @@ class AccountPage extends ConsumerStatefulWidget {
 }
 
 class _AccountPageState extends ConsumerState<AccountPage> {
+  bool _isSyncing = false;
+
+  Future<void> _syncData() async {
+    final authState = ref.read(authProvider);
+    if (authState.user == null) return;
+
+    if (_isSyncing) return;
+
+    setState(() => _isSyncing = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Sincronizando datos...')),
+    );
+
+    try {
+      final success = await ref.read(syncServiceProvider).syncAll(authState.user!.id);
+      
+      if (mounted) {
+        setState(() => _isSyncing = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(success ? '¡Sincronización completada!' : 'Hubo un problema al sincronizar algunos datos.'),
+            backgroundColor: success ? AppColors.primary : Colors.orangeAccent,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isSyncing = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error crítico en sincronización: $e'), backgroundColor: Colors.redAccent),
+        );
+      }
+    }
+  }
+
   Future<void> _updateName(BuildContext context, String currentName) async {
     final controller = TextEditingController(text: currentName);
     final newName = await showDialog<String>(
@@ -382,6 +418,14 @@ class _AccountPageState extends ConsumerState<AccountPage> {
                 subtitle: 'Descarga un reporte (CSV) de transacciones',
                 icon: LucideIcons.download,
                 onTap: _exportData,
+              ),
+
+              // Sync Data
+              _buildActionItem(
+                title: 'Sincronizar con la Nube',
+                subtitle: 'Subir cambios locales y bajar datos remotos',
+                icon: LucideIcons.refreshCw,
+                onTap: _syncData,
               ),
 
               const SizedBox(height: 32),

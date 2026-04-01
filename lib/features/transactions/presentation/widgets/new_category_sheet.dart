@@ -7,6 +7,7 @@ import 'package:app_finanzas/core/constants/category_icon_bank.dart';
 import 'package:app_finanzas/core/database/app_database.dart';
 import 'package:app_finanzas/features/auth/presentation/providers/auth_provider.dart';
 import 'package:app_finanzas/features/transactions/presentation/providers/category_provider.dart';
+import 'package:app_finanzas/core/services/sync_service.dart';
 import 'package:drift/drift.dart' as drift;
 
 class NewCategorySheet extends ConsumerStatefulWidget {
@@ -105,6 +106,9 @@ class _NewCategorySheetState extends ConsumerState<NewCategorySheet> {
           ),
         );
       }
+
+      // Trigger background sync
+      ref.read(syncServiceProvider).pushLocalChanges(authState.user!.id);
 
       if (mounted && Navigator.canPop(context)) {
         Navigator.pop(context);

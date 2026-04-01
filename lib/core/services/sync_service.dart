@@ -10,13 +10,22 @@ class SyncService {
 
   SyncService(this._client, this._db);
 
-  Future<void> syncAll(String userId) async {
-    await pushLocalChanges(userId);
-    await pullRemoteData(userId);
+  Future<bool> syncAll(String userId) async {
+    try {
+      await pushLocalChanges(userId);
+      await pullRemoteData(userId);
+      return true;
+    } catch (e) {
+      print('Error in syncAll: $e');
+      return false;
+    }
   }
 
   /// Pushes all unsynced local data to Supabase
-  Future<void> pushLocalChanges(String userId) async {
+  Future<bool> pushLocalChanges(String userId) async {
+    print('Starting pushLocalChanges for user: $userId');
+    bool hasError = false;
+
     // 1. Sync Category Groups
     final unsyncedGroups = await _db.categoryDao.getUnsyncedGroups(userId);
     for (final group in unsyncedGroups) {
@@ -25,6 +34,7 @@ class SyncService {
         await _db.categoryDao.markGroupAsSynced(group.id);
       } catch (e) {
         print('Error syncing group ${group.id}: $e');
+        hasError = true;
       }
     }
 
@@ -36,6 +46,7 @@ class SyncService {
         await _db.categoryDao.markCategoryAsSynced(cat.id);
       } catch (e) {
         print('Error syncing category ${cat.id}: $e');
+        hasError = true;
       }
     }
 
@@ -47,6 +58,7 @@ class SyncService {
         await _db.transactionDao.markAsSynced(tx.id);
       } catch (e) {
         print('Error syncing transaction ${tx.id}: $e');
+        hasError = true;
       }
     }
 
@@ -58,6 +70,7 @@ class SyncService {
         await _db.budgetDao.markAsSynced(budget.id);
       } catch (e) {
         print('Error syncing budget ${budget.id}: $e');
+        hasError = true;
       }
     }
 
@@ -69,8 +82,11 @@ class SyncService {
         await _db.streakDao.markAsSynced(userId);
       } catch (e) {
         print('Error syncing streak: $e');
+        hasError = true;
       }
     }
+    
+    return !hasError;
   }
 
   /// Pulls all user data from Supabase and updates local DB
