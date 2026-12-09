@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # app_finanzas
 
 A new Flutter project.
@@ -18,5 +18,5 @@ For help getting started with Flutter development, view the
 samples, guidance on mobile development, and a full API reference.
 =======
 # AppFinanzas
-carpetas de mi app movil de gestion de finanzas personales
->>>>>>> 2debbf7fdbbdb074ffe27324df8819bad4aec52b
+App móvil en Flutter para gestionar finanzas personales.
+
